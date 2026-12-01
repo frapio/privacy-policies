@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fidely – Le tue tessere fedeltà, sempre con te</title>
+<meta name="description" content="Fidely è l'app Android gratuita per tenere tutte le tessere fedeltà nel telefono: scansiona il codice, mostralo alla cassa, condividilo con la famiglia. Nessun account, dati solo sul tuo telefono.">
+<meta property="og:title" content="Fidely – Le tue tessere fedeltà, sempre con te">
+<meta property="og:description" content="Scansiona le tue tessere fedeltà e mostrale in cassa, sempre a portata di mano.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#025247">
+<style>
+  :root {
+    --brand: #025247;
+    --brand-2: #0F6B5B;
+    --gold: #F9C328;
+    --text: #1d2b28;
+    --muted: #5b6b67;
+    --line: #dde6e3;
+    --bg: #f5f8f7;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  a { color: var(--brand-2); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Barra superiore */
+  .top {
+    background: var(--brand);
+    color: #fff;
+  }
+  .top .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.25rem; }
+  .brand svg { width: 34px; height: 34px; }
+  .top nav a { color: #fff; opacity: .85; text-decoration: none; margin-left: 20px; font-size: .95rem; }
+  .top nav a:hover { opacity: 1; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(160deg, var(--brand) 0%, var(--brand-2) 100%);
+    color: #fff;
+    padding: 56px 0 72px;
+    overflow: hidden;
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: 2.6rem; line-height: 1.15; margin: 0 0 16px; }
+  .hero h1 span { color: var(--gold); }
+  .hero p.lead { font-size: 1.15rem; opacity: .92; margin: 0 0 28px; max-width: 520px; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold); color: #1d2b28;
+    padding: 14px 24px; border-radius: 999px;
+    font-weight: 700; text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  }
+  .cta:hover { filter: brightness(1.05); }
+  .cta svg { width: 22px; height: 22px; }
+  .hero small { display: block; margin-top: 14px; opacity: .75; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .badges span {
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+    padding: 4px 12px; border-radius: 999px; font-size: .88rem;
+  }
+
+  /* Telefono finto */
+  .phone {
+    width: 270px; margin: 0 auto;
+    background: #0c1513; border-radius: 36px; padding: 12px;
+    box-shadow: 0 24px 50px rgba(0,0,0,.35);
+    transform: rotate(4deg);
+  }
+  .screen { background: #f3f6f5; border-radius: 26px; overflow: hidden; }
+  .screen .bar { background: var(--brand); color: #fff; padding: 16px 16px 12px; font-weight: 700; font-size: .95rem; display: flex; align-items: center; gap: 8px; }
+  .screen .bar svg { width: 20px; height: 20px; }
+  .screen .count { font-size: .78rem; font-weight: 700; color: var(--text); padding: 10px 14px 4px; }
+  .pill-row { display: flex; gap: 6px; padding: 4px 14px 8px; }
+  .pill-row span { font-size: .72rem; padding: 3px 10px; border-radius: 999px; background: #dfe9e6; color: var(--brand); }
+  .pill-row span.on { background: #0F6B5B; color: #fff; }
+  .card-row {
+    display: flex; align-items: center; gap: 10px;
+    background: #fff; margin: 6px 12px; padding: 10px; border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  .card-row i {
+    width: 38px; height: 26px; border-radius: 6px; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-style: normal; font-size: .8rem; font-weight: 700;
+  }
+  .card-row b { font-size: .82rem; display: block; }
+  .card-row em { font-size: .7rem; color: var(--muted); font-style: normal; }
+  .card-row .star { margin-left: auto; color: var(--gold); font-size: .9rem; }
+  .screen .ad { margin: 10px 12px 14px; height: 30px; border: 1px dashed #c8d4d1; border-radius: 6px; font-size: .65rem; color: #9aa8a4; display: flex; align-items: center; justify-content: center; }
+
+  /* Sezioni */
+  section { padding: 64px 0; }
+  section h2 { font-size: 1.9rem; margin: 0 0 8px; color: var(--brand); text-align: center; }
+  section p.sub { text-align: center; color: var(--muted); margin: 0 auto 40px; max-width: 620px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feature {
+    background: #fff; border-radius: 16px; padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+  }
+  .feature .ico {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: #e3efec; color: var(--brand);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+  }
+  .feature .ico svg { width: 24px; height: 24px; }
+  .feature h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .feature p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+  /* Come funziona */
+  .steps { background: #fff; }
+  .steps ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: s; }
+  .steps li { counter-increment: s; text-align: center; padding: 0 10px; }
+  .steps li::before {
+    content: counter(s);
+    display: flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; margin: 0 auto 14px;
+    border-radius: 50%; background: var(--brand); color: var(--gold);
+    font-weight: 800; font-size: 1.3rem;
+  }
+  .steps h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .steps p { margin: 0; color: var(--muted); }
+
+  /* Privacy */
+  .privacy-box {
+    background: var(--brand); color: #fff; border-radius: 20px;
+    padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center;
+  }
+  .privacy-box h2 { color: #fff; text-align: left; }
+  .privacy-box ul { margin: 0; padding: 0; list-style: none; }
+  .privacy-box li { padding: 8px 0 8px 30px; position: relative; }
+  .privacy-box li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 800; }
+  .privacy-box a { color: var(--gold); }
+
+  .formats { text-align: center; color: var(--muted); font-size: .95rem; margin-top: 28px; }
+  .formats strong { color: var(--text); }
+
+  /* Chiusura */
+  .final { text-align: center; }
+  .final .cta { margin-top: 8px; }
+
+  footer {
+    background: #0c1f1b; color: #b9c8c4; padding: 28px 0; font-size: .9rem;
+  }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+  footer a { color: #fff; text-decoration: none; margin-left: 16px; }
+  footer a:first-child { margin-left: 0; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .privacy-box { grid-template-columns: 1fr; }
+    .hero { padding: 40px 0 56px; text-align: center; }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .badges { justify-content: center; }
+    .phone { margin-top: 20px; transform: rotate(0); }
+    .grid, .steps ol { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+    .top nav a:not(:last-child) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Logo riutilizzabile: tessera bianca con stella dorata -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <rect x="3" y="10" width="42" height="28" rx="5" fill="#fff"/>
+    <rect x="3" y="15" width="42" height="5" fill="#0F6B5B" opacity=".25"/>
+    <path d="M33 22.5l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#F9C328"/>
+    <rect x="8" y="26" width="13" height="2.5" rx="1.2" fill="#025247" opacity=".5"/>
+    <rect x="8" y="31" width="9" height="2.5" rx="1.2" fill="#025247" opacity=".3"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24">
+    <path d="M4 2.8v18.4c0 .5.5.8 1 .6l15.8-9.2c.4-.3.4-.9 0-1.2L5 2.2c-.5-.2-1 .1-1 .6z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><svg><use href="#logo"/></svg>Fidely</a>
+    <nav>
+      <a href="#funzioni">Funzioni</a>
+      <a href="#come-funziona">Come funziona</a>
+      <a href="privacy/">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Le tue tessere fedeltà,<br><span>sempre con te.</span></h1>
+      <p class="lead">Fidely mette tutte le tue tessere fedeltà nel telefono. Inquadri il codice a barre, lo salvi e alla cassa lo mostri. Il portafoglio pieno di tessere puoi lasciarlo a casa.</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=it.pfp.tesserefedelta">
+        <svg><use href="#play"/></svg>Scarica da Google Play
+      </a>
+      <small>Gratuita · Android · con un piccolo banner pubblicitario</small>
+      <div class="badges">
+        <span>Nessun account</span>
+        <span>Dati solo sul telefono</span>
+        <span>Funziona offline</span>
+      </div>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="bar"><svg><use href="#logo"/></svg>Fidely</div>
+        <div class="count">6 tessere fedeltà</div>
+        <div class="pill-row"><span>Preferite</span><span class="on">Tutte</span></div>
+        <div class="card-row"><i style="background:#e4572e">🛒</i><div><b>Supermercato Sole</b><em>EAN-13</em></div><span class="star">★</span></div>
+        <div class="card-row"><i style="background:#2d9c5a">✚</i><div><b>Farmacia Centrale</b><em>Code 128</em></div><span class="star">★</span></div>
+        <div class="card-row"><i style="background:#3a6ea5">⛽</i><div><b>Carburanti Rapidi</b><em>QR Code</em></div></div>
+        <div class="card-row"><i style="background:#8e4fb3">👕</i><div><b>Moda Lago</b><em>EAN-13</em></div></div>
+        <div class="card-row"><i style="background:#d9a21b">📚</i><div><b>Libreria Pagina</b><em>Code 39</em></div></div>
+        <div class="ad">annuncio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="funzioni">
+  <div class="wrap">
+    <h2>Tutto quello che serve, niente di più</h2>
+    <p class="sub">Un'app semplice e veloce, che fa bene una cosa sola: averti sempre in tasca la tessera giusta.</p>
+    <div class="grid">
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></div>
+        <h3>Aggiungi in un secondo</h3>
+        <p>Inquadra il codice a barre o il QR con la fotocamera e Fidely lo riconosce da solo. Funziona anche da una foto o uno screenshot, oppure puoi inserire i dati a mano.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+        <h3>Pronta per la cassa</h3>
+        <p>Il codice viene ridisegnato ben nitido, con la luminosità dello schermo al massimo e il numero scritto sotto. Il cassiere lo legge al primo colpo.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/></svg></div>
+        <h3>Preferite e ricerca</h3>
+        <p>Segna con una stella le tessere che usi di più e le trovi subito nella vista Preferite. Le altre le cerchi per nome del negozio.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg></div>
+        <h3>Riconoscile a colpo d'occhio</h3>
+        <p>Ogni tessera ha un colore e un'icona di categoria (supermercato, farmacia, carburante…). Per le catene più diffuse Fidely te li suggerisce mentre scrivi il nome.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></div>
+        <h3>Condividi con la famiglia</h3>
+        <p>Invia una tessera come file .fidely con WhatsApp, email o qualunque altra app: chi lo riceve lo apre con Fidely e sceglie cosa aggiungere. Puoi mandarla anche come immagine.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div>
+        <h3>Copia di sicurezza</h3>
+        <p>Esporta tutte le tessere in un unico file: ti serve come backup o per passarle a un telefono nuovo.</p>
+      </div>
+    </div>
+    <p class="formats"><strong>Codici supportati:</strong> EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, ITF, Codabar, QR Code, Aztec, Data Matrix, PDF417.</p>
+  </div>
+</section>
+
+<section class="steps" id="come-funziona">
+  <div class="wrap">
+    <h2>Come funziona</h2>
+    <p class="sub">Tre passaggi, e la tessera è nel telefono.</p>
+    <ol>
+      <li><h3>Tocca +</h3><p>Apri Fidely e tocca il pulsante per aggiungere una tessera.</p></li>
+      <li><h3>Inquadra il codice</h3><p>Punta la fotocamera sul codice a barre: il nome del negozio lo scrivi tu e colore e icona li scegli come preferisci.</p></li>
+      <li><h3>Mostrala alla cassa</h3><p>Apri la tessera e fai leggere lo schermo. Fine.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="privacy-box">
+      <div>
+        <h2>I tuoi dati restano tuoi</h2>
+        <p>Fidely non ha server e non ti chiede di registrarti. Le tessere restano solo sul tuo telefono.</p>
+        <p><a href="privacy/">Leggi l'informativa sulla privacy →</a></p>
+      </div>
+      <ul>
+        <li>Nessun account e nessuna registrazione</li>
+        <li>Tessere salvate solo sul telefono</li>
+        <li>Fotocamera usata solo per leggere il codice, senza salvare immagini</li>
+        <li>Funziona anche senza connessione: la rete serve solo per il banner pubblicitario</li>
+        <li>Nessun accesso a contatti, posizione o altri dati personali</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Lascia a casa il portafoglio pieno di tessere</h2>
+    <p class="sub">Fidely è gratuita e si sostiene con un piccolo banner discreto in fondo all'elenco.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=it.pfp.tesserefedelta">
+      <svg><use href="#play"/></svg>Scarica da Google Play
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Francesco Pio Prencipe</span>
+    <span>
+      <a href="privacy/">Privacy</a>
+      <a href="mailto:info@pfp-online.it">Contatti</a>
+      <a href="https://www.pfp-online.it">pfp-online.it</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
