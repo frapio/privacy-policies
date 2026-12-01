@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policies — Francesco Prencipe</title>
-  <meta name="description" content="Applicazioni pubblicate da Francesco Prencipe e relative informative sulla privacy.">
+  <title>PFP - online</title>
+  <meta name="description" content="Applicazioni pubblicate da PFP e relative informative sulla privacy.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -77,9 +77,9 @@
     /* GeneAlley */
     .genealley .cover {
       background:
-        radial-gradient(ellipse 70% 60% at 15% 10%, rgba(157,179,154,.45), transparent 70%),
-        radial-gradient(ellipse 60% 50% at 90% 90%, rgba(241,198,168,.55), transparent 70%),
-        #F2EBDD;
+        radial-gradient(ellipse 70% 60% at 15% 10%, rgba(157,179,154,.35), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 90% 90%, rgba(241,198,168,.25), transparent 70%),
+        linear-gradient(135deg, #4E6E55, #2F3A2F);
     }
     .genealley h2 { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 38px; color: #3F5B45; line-height: 1.1; }
     .genealley .tag { background: #DCE8D6; color: #3F5B45; }
@@ -87,13 +87,14 @@
     .genealley .btn-main { background: #3F5B45; color: #FBF7EF; }
 
     /* Numis */
-    .numis .cover { background: linear-gradient(135deg, #F3E9D2, #E2CFA4); }
-    .numis .tag { background: #F3E9D2; color: #8A6A22; }
-    .numis li::before { color: #B08A3E; }
-    .numis .btn-main { background: #8A6A22; color: #fff; }
+    .numis .cover { background: radial-gradient(120% 140% at 80% 0%, #123d8f 0%, #0b2a63 55%, #071c45 100%); overflow: hidden; }
+    .numis .cover img { height: 150px; width: auto; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
+    .numis .tag { background: #E6ECF8; color: #0b2a63; }
+    .numis li::before { color: #c98d00; }
+    .numis .btn-main { background: #0b2a63; color: #fff; }
 
     /* SottoControllo */
-    .sottocontrollo .cover { background: linear-gradient(135deg, #E3ECF7, #C6D7EE); }
+    .sottocontrollo .cover { background: linear-gradient(135deg, #3B6CA8, #1E3F68); }
     .sottocontrollo .tag { background: #E3ECF7; color: #2F5A8F; }
     .sottocontrollo li::before { color: #2F5A8F; }
     .sottocontrollo .btn-main { background: #2F5A8F; color: #fff; }
@@ -113,8 +114,8 @@
 <body>
 
 <header>
-  <h1>Privacy Policies</h1>
-  <p>Qui puoi trovare le applicazioni pubblicate da Francesco Prencipe e le relative informative sulla privacy.</p>
+  <h1>PFP Online</h1>
+  <p>Qui puoi trovare le applicazioni pubblicate da PFP e le relative informative sulla privacy.</p>
 </header>
 
 <main class="cards">
@@ -130,7 +131,7 @@
           <ellipse id="gleaf" rx="4.5" ry="2.3" fill="#8FAA8A"/>
           <ellipse id="gleaf2" rx="4" ry="2" fill="#6F8F6B"/>
         </defs>
-        <g stroke="#7A5A43" fill="none" stroke-linecap="round">
+        <g stroke="#F2EBDD" fill="none" stroke-linecap="round" opacity=".9">
           <path d="M70 48 C70 66 110 64 110 84 M150 48 C150 66 110 64 110 84" stroke-width="3"/>
           <path d="M110 84 C110 100 110 104 110 112" stroke-width="2.6"/>
           <path d="M110 112 C96 118 64 116 58 128 M110 112 C110 118 110 122 110 128 M110 112 C124 118 156 116 162 128" stroke-width="2.2"/>
@@ -167,12 +168,7 @@
   <!-- Numis -->
   <article class="card numis">
     <div class="cover">
-      <svg viewBox="0 0 160 120" role="img" aria-label="Monete di Numis">
-        <circle cx="62" cy="62" r="40" fill="#D9B45A" stroke="#A9842F" stroke-width="4"/>
-        <circle cx="62" cy="62" r="30" fill="none" stroke="#A9842F" stroke-width="1.5" stroke-dasharray="2 3"/>
-        <circle cx="104" cy="52" r="32" fill="#C9CCD1" stroke="#8E949C" stroke-width="4"/>
-        <circle cx="104" cy="52" r="23" fill="none" stroke="#8E949C" stroke-width="1.5" stroke-dasharray="2 3"/>
-      </svg>
+      <img src="app/numis/assets/icon.png" alt="Icona dell'app Numis">
     </div>
     <div class="body">
       <h2>Numis</h2>
@@ -194,8 +190,8 @@
   <article class="card sottocontrollo">
     <div class="cover">
       <svg viewBox="0 0 120 120" aria-hidden="true">
-        <rect x="22" y="18" width="76" height="88" rx="12" fill="#fff" stroke="#2F5A8F" stroke-width="4"/>
-        <rect x="44" y="10" width="32" height="16" rx="6" fill="#2F5A8F"/>
+        <rect x="22" y="18" width="76" height="88" rx="12" fill="#fff"/>
+        <rect x="44" y="10" width="32" height="16" rx="6" fill="#9FC0E8"/>
         <path d="M38 50l8 8 14-14M38 80l8 8 14-14" stroke="#2F5A8F" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M68 54h16M68 84h16" stroke="#9FB7D8" stroke-width="4" stroke-linecap="round"/>
       </svg>
@@ -244,7 +240,7 @@
 
 </main>
 
-<footer>© 2026 Francesco Prencipe</footer>
+<footer>© 2026 PFP</footer>
 
 </body>
 </html>
