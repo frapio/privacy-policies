@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ore Redmine – Le tue ore su Redmine, in pochi tocchi</title>
+<meta name="description" content="Ore Redmine è l'app Android per registrare, copiare e controllare le ore di lavoro sul tuo Redmine, con il riepilogo mensile delle presenze pronto da inviare.">
+<meta property="og:title" content="Ore Redmine – Le tue ore su Redmine, in pochi tocchi">
+<meta property="og:description" content="Registra, copia e controlla le tue ore su Redmine dallo smartphone.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.pfp-online.it/app/oreredmine/assets/icon.png">
+<meta name="theme-color" content="#961A1E">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root {
+    --brand: #961A1E;
+    --brand-2: #C3292E;
+    --gold: #FFC857;
+    --text: #2a1d1d;
+    --muted: #6b5b5b;
+    --line: #ecdede;
+    --bg: #f8f5f5;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  a { color: var(--brand-2); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Barra superiore */
+  .top { background: var(--brand); color: #fff; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.25rem; }
+  .brand svg { width: 34px; height: 34px; }
+  .top nav a { color: #fff; opacity: .85; text-decoration: none; margin-left: 20px; font-size: .95rem; }
+  .top nav a:hover { opacity: 1; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(160deg, var(--brand) 0%, var(--brand-2) 100%);
+    color: #fff;
+    padding: 56px 0 72px;
+    overflow: hidden;
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: 2.6rem; line-height: 1.15; margin: 0 0 16px; }
+  .hero h1 span { color: var(--gold); }
+  .hero p.lead { font-size: 1.15rem; opacity: .92; margin: 0 0 28px; max-width: 520px; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold); color: #2a1d1d;
+    padding: 14px 24px; border-radius: 999px;
+    font-weight: 700; text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  }
+  .cta:hover { filter: brightness(1.05); }
+  .cta svg { width: 22px; height: 22px; }
+  .hero small { display: block; margin-top: 14px; opacity: .75; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .badges span {
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+    padding: 4px 12px; border-radius: 999px; font-size: .88rem;
+  }
+
+  /* Telefono finto: vista mensile */
+  .phone {
+    width: 270px; margin: 0 auto;
+    background: #1a0c0c; border-radius: 36px; padding: 12px;
+    box-shadow: 0 24px 50px rgba(0,0,0,.35);
+    transform: rotate(4deg);
+  }
+  .screen { background: #fff; border-radius: 26px; overflow: hidden; color: #111418; }
+  .screen .bar { padding: 14px 14px 6px; font-weight: 800; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+  .screen .bar svg { width: 22px; height: 22px; background: #B32024; border-radius: 50%; }
+  .month { display: flex; align-items: center; justify-content: space-between; padding: 2px 14px 6px; font-size: .78rem; font-weight: 700; }
+  .month span { color: #6B7280; font-weight: 400; }
+  .total { margin: 0 12px 8px; padding: 8px 10px; border-radius: 10px; background: #E4EEFC; display: flex; justify-content: space-between; font-size: .7rem; }
+  .total b { font-size: .72rem; }
+  .day { display: flex; gap: 8px; padding: 4px 12px; }
+  .day .d { width: 30px; text-align: center; font-size: .62rem; color: #6B7280; line-height: 1.1; padding-top: 4px; }
+  .day .d b { display: block; font-size: .95rem; color: #111418; }
+  .chips { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .chip { border-radius: 8px; padding: 5px 8px; font-size: .66rem; line-height: 1.3; background: #F0F2F5; }
+  .chip b { display: block; font-size: .7rem; }
+  .chip.blue { background: #E4EEFC; }
+  .chip.green { background: #E3F4E6; color: #1E6B2E; }
+  .chip.empty { background: #fff; border: 1.5px dashed #D93025; color: #D93025; }
+  .screen .ad { margin: 8px 12px 12px; height: 28px; border: 1px dashed #d8c9c9; border-radius: 6px; font-size: .65rem; color: #a99a9a; display: flex; align-items: center; justify-content: center; }
+
+  /* Sezioni */
+  section { padding: 64px 0; }
+  section h2 { font-size: 1.9rem; margin: 0 0 8px; color: var(--brand); text-align: center; }
+  section p.sub { text-align: center; color: var(--muted); margin: 0 auto 40px; max-width: 620px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feature { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.05); }
+  .feature .ico {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: #f9e3e4; color: var(--brand);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+  }
+  .feature .ico svg { width: 24px; height: 24px; }
+  .feature h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .feature p { margin: 0; color: var(--muted); font-size: .96rem; }
+  .quote {
+    max-width: 720px; margin: 36px auto 0; background: #fff; border-left: 4px solid var(--brand);
+    border-radius: 12px; padding: 18px 22px; box-shadow: 0 2px 12px rgba(0,0,0,.05); font-size: .95rem;
+  }
+  .quote small { display: block; color: var(--muted); margin-bottom: 6px; }
+
+  /* Come funziona */
+  .steps { background: #fff; }
+  .steps ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: s; }
+  .steps li { counter-increment: s; text-align: center; padding: 0 10px; }
+  .steps li::before {
+    content: counter(s);
+    display: flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; margin: 0 auto 14px;
+    border-radius: 50%; background: var(--brand); color: var(--gold);
+    font-weight: 800; font-size: 1.3rem;
+  }
+  .steps h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .steps p { margin: 0; color: var(--muted); }
+
+  /* Privacy */
+  .privacy-box {
+    background: var(--brand); color: #fff; border-radius: 20px;
+    padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center;
+  }
+  .privacy-box h2 { color: #fff; text-align: left; }
+  .privacy-box ul { margin: 0; padding: 0; list-style: none; }
+  .privacy-box li { padding: 8px 0 8px 30px; position: relative; }
+  .privacy-box li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 800; }
+  .privacy-box a { color: var(--gold); }
+
+  .formats { text-align: center; color: var(--muted); font-size: .95rem; margin-top: 28px; }
+  .formats strong { color: var(--text); }
+
+  .final { text-align: center; }
+  .final .cta { margin-top: 8px; }
+  .note { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 28px; }
+
+  footer { background: #2a1111; color: #d6c3c3; padding: 28px 0; font-size: .9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+  footer a { color: #fff; text-decoration: none; margin-left: 16px; }
+  footer a:first-child { margin-left: 0; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .privacy-box { grid-template-columns: 1fr; }
+    .hero { padding: 40px 0 56px; text-align: center; }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .badges { justify-content: center; }
+    .phone { margin-top: 20px; transform: rotate(0); }
+    .grid, .steps ol { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+    .top nav a:not(:last-child) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Logo riutilizzabile: il quadrante dell'icona dell'app -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 52 52">
+    <circle cx="26" cy="26" r="23" fill="#fff"/>
+    <path d="M26 7.5v4M44.5 26h-4M26 44.5v-4M7.5 26h4" stroke="#B32024" stroke-width="3" stroke-linecap="round"/>
+    <path d="M26 16v10l9 5.5" stroke="#B32024" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="26" cy="26" r="3" fill="#7A1316"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24">
+    <path d="M4 2.8v18.4c0 .5.5.8 1 .6l15.8-9.2c.4-.3.4-.9 0-1.2L5 2.2c-.5-.2-1 .1-1 .6z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><svg><use href="#logo"/></svg>Ore Redmine</a>
+    <nav>
+      <a href="#funzioni">Funzioni</a>
+      <a href="#come-funziona">Come funziona</a>
+      <a href="privacy/">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Le tue ore su Redmine,<br><span>in pochi tocchi.</span></h1>
+      <p class="lead">Ore Redmine collega il telefono al tuo server Redmine: registri le ore della giornata, copi quelle di un altro giorno e a fine mese hai il riepilogo delle presenze pronto da inviare.</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=it.pfp.redminetime">
+        <svg><use href="#play"/></svg>Scarica da Google Play
+      </a>
+      <small>Gratuita · Android 8.0 o successivo · con un piccolo banner pubblicitario</small>
+      <div class="badges">
+        <span>Funziona con il tuo Redmine</span>
+        <span>Nessun account aggiuntivo</span>
+        <span>5 lingue</span>
+      </div>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="bar"><svg><use href="#logo"/></svg>Ore Redmine</div>
+        <div class="month">‹ &nbsp;Dicembre 2026&nbsp; › <span>Oggi</span></div>
+        <div class="total"><span>Totale mese</span><b>16h/24h · 2 giorni</b></div>
+        <div class="day">
+          <div class="d">gio<b>3</b></div>
+          <div class="chips"><div class="chip empty">Nessuna registrazione.<br>Tocca per crearne una.</div></div>
+        </div>
+        <div class="day">
+          <div class="d">mer<b>2</b></div>
+          <div class="chips">
+            <div class="chip blue"><b>#25041 · Nuovo modulo ordini</b>6 h · Sviluppo</div>
+            <div class="chip"><b>Portale clienti</b>2 h · Riunione</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="d">mar<b>1</b></div>
+          <div class="chips"><div class="chip green"><b>Ferie</b>8 h</div></div>
+        </div>
+        <div class="ad">annuncio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="funzioni">
+  <div class="wrap">
+    <h2>Rendicontare le ore, senza fatica</h2>
+    <p class="sub">Tutto quello che serve per tenere in ordine le ore su Redmine, anche quando non sei al computer.</p>
+    <div class="grid">
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Vista mensile</h3>
+        <p>Il mese giorno per giorno, con il totale di ogni giornata e del mese confrontato con le ore previste. I giorni lavorativi rimasti vuoti sono in evidenza.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></div>
+        <h3>Registrazione veloce</h3>
+        <p>Issue o progetto, attività, commento e ore: scrivi 7,5 oppure 7:30, come ti viene più comodo. Modifichi ed elimini con un tocco, con la possibilità di annullare.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></div>
+        <h3>Copia un giorno</h3>
+        <p>Lavori sulle stesse attività? Copia le registrazioni di un altro giorno, rivedile e inviale. Se il giorno ha già delle ore, l'app ti avvisa dei possibili doppioni.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>Riepilogo presenze</h3>
+        <p>A fine mese l'app scrive per te il testo per l'ufficio personale, con ferie e ore di permesso calcolate sul tuo orario. Lo copi o lo condividi via email, WhatsApp o Teams.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/></svg></div>
+        <h3>Festivi e giorni non lavorativi</h3>
+        <p>Le festività nazionali italiane sono già incluse. Aggiungi i tuoi giorni non lavorativi: ogni anno (il santo patrono) o una volta sola (un ponte, una chiusura aziendale).</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+        <h3>Controllo del mese</h3>
+        <p>Se il mese precedente è rimasto incompleto o ha più ore del previsto, l'app te lo segnala: un tocco e sei sul mese da sistemare.</p>
+      </div>
+    </div>
+    <div class="quote">
+      <small>Esempio di riepilogo mensile</small>
+      Nel mese di novembre 2026 ho lavorato tutti i giorni fatta eccezione per i seguenti giorni:<br>
+      - 2h richiesto permesso per il giorno 05/11/2026<br>
+      - ferie dal 13/11/2026 al 16/11/2026
+    </div>
+    <p class="formats"><strong>Lingue:</strong> italiano, inglese, spagnolo, francese e tedesco · <strong>Testo</strong> regolabile · <strong>Tema</strong> chiaro e scuro</p>
+  </div>
+</section>
+
+<section class="steps" id="come-funziona">
+  <div class="wrap">
+    <h2>Come funziona</h2>
+    <p class="sub">Basta il tuo account Redmine con le API REST abilitate.</p>
+    <ol>
+      <li><h3>Prendi la chiave API</h3><p>Su Redmine apri <em>Il mio account</em> e copia la tua chiave API dal pannello a destra.</p></li>
+      <li><h3>Collega l'app</h3><p>Inserisci l'indirizzo del server e la chiave, poi tocca <em>Verifica e salva</em>. Funziona anche con server in intranet o via VPN.</p></li>
+      <li><h3>Registra le ore</h3><p>Tocca un giorno per aggiungere le ore, oppure copia quelle di un altro giorno. Fine.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="privacy-box">
+      <div>
+        <h2>I tuoi dati restano tra te e il tuo Redmine</h2>
+        <p>Ore Redmine non ha server propri: parla direttamente con il Redmine che indichi tu.</p>
+        <p><a href="privacy/">Leggi l'informativa sulla privacy →</a></p>
+      </div>
+      <ul>
+        <li>Nessun account presso lo sviluppatore</li>
+        <li>Chiave API salvata solo sul telefono ed esclusa dai backup</li>
+        <li>Registrazioni ore inviate solo al tuo server Redmine</li>
+        <li>Nessun accesso a contatti, posizione, fotocamera o file</li>
+        <li>La rete serve per Redmine e per il banner pubblicitario</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Le ore di oggi, registrate in un minuto</h2>
+    <p class="sub">Ore Redmine è gratuita e si sostiene con un piccolo banner discreto in fondo allo schermo.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=it.pfp.redminetime">
+      <svg><use href="#play"/></svg>Scarica da Google Play
+    </a>
+    <p class="note">Ore Redmine è un'app indipendente, non affiliata né approvata dal progetto Redmine. Redmine è un marchio dei rispettivi titolari.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Francesco Pio Prencipe</span>
+    <span>
+      <a href="privacy/">Privacy</a>
+      <a href="mailto:info@pfp-online.it">Contatti</a>
+      <a href="https://www.pfp-online.it">pfp-online.it</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
