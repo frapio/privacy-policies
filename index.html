@@ -105,6 +105,12 @@
     .fidely li::before { color: #0F6B5B; }
     .fidely .btn-main { background: #025247; color: #fff; }
 
+    /* Ore Redmine */
+    .oreredmine .cover { background: linear-gradient(135deg, #D83A3F, #961A1E); }
+    .oreredmine .tag { background: #F9E3E4; color: #961A1E; }
+    .oreredmine li::before { color: #B32024; }
+    .oreredmine .btn-main { background: #961A1E; color: #fff; }
+
     footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 48px; }
 
     @media (max-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } }
@@ -234,6 +240,33 @@
       <div class="actions">
         <a class="btn btn-main" href="app/fidely/">Scopri l'app</a>
         <a class="btn btn-outline" href="app/fidely/privacy/">Privacy Policy</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Ore Redmine -->
+  <article class="card oreredmine">
+    <div class="cover">
+      <svg viewBox="0 0 120 120" role="img" aria-label="Orologio di Ore Redmine">
+        <circle cx="62" cy="62" r="46" fill="#000" opacity=".2"/>
+        <circle cx="60" cy="60" r="46" fill="#fff"/>
+        <path d="M60 23v8M97 60h-8M60 97v-8M23 60h8" stroke="#B32024" stroke-width="6" stroke-linecap="round"/>
+        <path d="M60 40v20l18 11" stroke="#B32024" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="60" cy="60" r="6" fill="#7A1316"/>
+      </svg>
+    </div>
+    <div class="body">
+      <h2>Ore Redmine</h2>
+      <span class="tag">Android · Ore su Redmine</span>
+      <p>Registra le ore di lavoro sul tuo Redmine dallo smartphone e a fine mese invia il riepilogo delle presenze. Nessun server intermedio: l'app parla solo con il tuo Redmine.</p>
+      <ul>
+        <li>Vista mensile con ore registrate e previste</li>
+        <li>Copia delle registrazioni da un altro giorno</li>
+        <li>Riepilogo presenze con ferie e permessi</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-main" href="app/oreredmine/">Scopri l'app</a>
+        <a class="btn btn-outline" href="app/oreredmine/privacy/">Privacy Policy</a>
       </div>
     </div>
   </article>
